@@ -7,7 +7,7 @@ export const HARDWARE_PRODUCTS: HardwareProduct[] = [
     name: 'Consola PUMP.TEC ATG-5000 Touch',
     tagline: 'Telemedición de Tanques de Ultra Precisión & Detección de Agua',
     description: 'Consola central con pantalla táctil capacitiva HD de 10" con capacidad para monitorear hasta 16 tanques en tiempo real. Integra módem 4G/5G, comunicación RS-485, Ethernet e interfaz web segura para transmisión continua a la nube.',
-    imageUrl: 'https://images.unsplash.com/photo-1581092335397-9583fe92d232?q=80&w=1000&auto=format&fit=crop',
+    imageUrl: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=1000&auto=format&fit=crop',
     features: [
       'Lectura magnetostrictiva continua de nivel, agua y temperatura en 5 puntos',
       'Detección automática de descargas de camión cisterna con reporte de volumen recibido',
@@ -34,7 +34,7 @@ export const HARDWARE_PRODUCTS: HardwareProduct[] = [
     name: 'Sonda Magnetostrictiva PUMP.TEC Probe Pro',
     tagline: 'Sensor Intrínsecamente Seguro de Nivel, Agua y Densidad',
     description: 'Sonda de acero inoxidable 316L con certificación Atex / Ex a prueba de explosión. Diseñada para operar ininterrumpidamente sumergida en hidrocarburos (Combustibles líquidos, Biodiesel, Etanol y Urea/ARLA32).',
-    imageUrl: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=800&auto=format&fit=crop',
+    imageUrl: 'https://images.unsplash.com/photo-1581092335397-9583fe92d232?q=80&w=1000&auto=format&fit=crop',
     features: [
       'Flotador doble para separación exacta entre fase de combustible y agua de fondo',
       'Sensores RTD distribuidos para cálculo exacto de volumen corregido a 15°C',
@@ -58,7 +58,7 @@ export const HARDWARE_PRODUCTS: HardwareProduct[] = [
     name: 'Controlador Universal de Surtidores PUMP.TEC Box-X',
     tagline: 'Módulo de Automatización Multimarca de Alto Rendimiento',
     description: 'La unidad de control de surtidores más versátil del mercado. Capaz de manejar hasta 32 posiciones de carga (64 mangueras) en forma simultánea comunicando nativamente con las principales marcas de surtidores del mundo.',
-    imageUrl: 'https://images.unsplash.com/photo-1527018601619-a508a2be00cd?q=80&w=1000&auto=format&fit=crop',
+    imageUrl: 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1000&auto=format&fit=crop',
     features: [
       'Soporte directo para Gilbarco, Wayne Dresser, Tokheim, Bennett, Tatsuno, Cetil, Salzkotten y Laupon',
       'Autorización electrónica instantánea por volumen, importe o llenado de tanque',
@@ -82,7 +82,7 @@ export const HARDWARE_PRODUCTS: HardwareProduct[] = [
     name: 'Identifleet RFID PUMP.TEC - Anillo Automático de Pico',
     tagline: 'Identificación Vehicular Automatizada Anti-Fraude',
     description: 'Sistema de lectura por radiofrecuencia montado en el pico de la manguera y en la boca de tanque del vehículo. Garantiza que el combustible solo fluya cuando la manguera está insertada dentro del vehículo autorizado.',
-    imageUrl: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1000&auto=format&fit=crop',
+    imageUrl: 'https://images.unsplash.com/photo-1527018601619-a508a2be00cd?q=80&w=1000&auto=format&fit=crop',
     features: [
       'Corte de flujo instantáneo si se retira el pico de la boca del vehículo',
       'Captura automática de ID del vehículo, Chofer, Horómetro y Cuentakilómetros (VBU/OBD)',
@@ -106,7 +106,7 @@ export const HARDWARE_PRODUCTS: HardwareProduct[] = [
     name: 'Cabezal Electrónico SmartHead PUMP.TEC Pro',
     tagline: 'Modernización para Surtidores Mecánicos o Industriales',
     description: 'Transforma cualquier surtidor mecánico antiguo o contador de volumen industrial en una unidad inteligente conectada con pantalla LED de alta visibilidad, emisor de pulsos de precisión y conexión a PUMP.Cloud.',
-    imageUrl: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=800&auto=format&fit=crop',
+    imageUrl: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?q=80&w=1000&auto=format&fit=crop',
     features: [
       'Pantalla LED de alto brillo legible bajo luz solar directa',
       'Totalizadores mecánicos y digitales inalterables',
@@ -152,7 +152,7 @@ export const HARDWARE_PRODUCTS: HardwareProduct[] = [
     name: 'Plataforma Cloud PUMP.TEC Enterprise',
     tagline: 'Centro de Control y Auditoría de Combustible 24/7',
     description: 'Plataforma Web y Mobile en la nube que consolida en tiempo real los datos de todas sus estaciones, depósitos de combustibles y flotas en una sola pantalla.',
-    imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop',
+    imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop',
     features: [
       'Dashboard multipunto interactivo con mapa de ubicaciones en vivo',
       'Módulo de mermas y balance de masa automático (Entradas - Salidas = Stock Teórico vs Stock Real)',

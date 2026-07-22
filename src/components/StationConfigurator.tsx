@@ -66,33 +66,33 @@ export const StationConfigurator: React.FC<ConfiguratorProps> = ({ preselectedPr
     <div id="configurator" className="aero-glass rounded-2xl border border-white/60 p-6 sm:p-8 space-y-6 shadow-xl relative backdrop-blur-xl">
 
       {/* Header */}
-      <div className="flex justify-between items-start pb-4 border-b border-slate-900/15">
+      <div className="flex justify-between items-start pb-4 border-b border-white/15">
         <div>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full aero-glass border border-cyan-500/40 text-cyan-950 text-xs font-bold shadow-sm">
-            <Wrench className="w-3.5 h-3.5 text-cyan-800" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-900/80 border border-cyan-500/40 text-cyan-300 text-xs font-bold shadow-sm backdrop-blur-md">
+            <Wrench className="w-3.5 h-3.5 text-cyan-400" />
             Configurador de Equipamiento PUMP.TEC
           </div>
-          <h3 className="text-2xl font-black text-slate-950 mt-2">
+          <h3 className="text-2xl font-black text-white mt-2">
             Diseñe la Solución a Medida para su Estación
           </h3>
-          <p className="text-slate-800 text-xs sm:text-sm mt-1 font-semibold">
+          <p className="text-slate-200 text-xs sm:text-sm mt-1 font-semibold">
             Responda 4 sencillas preguntas y obtenga un presupuesto preliminar instantáneo
           </p>
         </div>
 
         {onClose && (
-          <button onClick={onClose} className="p-2 bg-white/90 hover:bg-white text-slate-950 font-bold rounded-xl border border-slate-300 shadow-sm cursor-pointer">
+          <button onClick={onClose} className="p-2 bg-slate-800/80 hover:bg-slate-700 text-white font-bold rounded-xl border border-white/20 shadow-sm cursor-pointer">
             ✕
           </button>
         )}
       </div>
 
       {/* Step Indicator */}
-      <div className="flex justify-between items-center text-xs font-bold text-slate-800 border-b border-slate-900/15 pb-3">
-        <span className={step >= 1 ? 'text-emerald-950 font-black' : ''}>1. Tipo de Operación</span>
-        <span className={step >= 2 ? 'text-emerald-950 font-black' : ''}>2. Tanques & Telemedición</span>
-        <span className={step >= 3 ? 'text-emerald-950 font-black' : ''}>3. Surtidores & RFID</span>
-        <span className={step >= 4 ? 'text-emerald-950 font-black' : ''}>4. Presupuesto & Contacto</span>
+      <div className="flex justify-between items-center text-xs font-bold text-slate-300 border-b border-white/15 pb-3">
+        <span className={step >= 1 ? 'text-emerald-400 font-black' : ''}>1. Tipo de Operación</span>
+        <span className={step >= 2 ? 'text-emerald-400 font-black' : ''}>2. Tanques & Telemedición</span>
+        <span className={step >= 3 ? 'text-emerald-400 font-black' : ''}>3. Surtidores & RFID</span>
+        <span className={step >= 4 ? 'text-emerald-400 font-black' : ''}>4. Presupuesto & Contacto</span>
       </div>
 
       {!isSubmitted ? (
@@ -101,7 +101,7 @@ export const StationConfigurator: React.FC<ConfiguratorProps> = ({ preselectedPr
           {/* STEP 1: Station Type */}
           {step === 1 && (
             <div className="space-y-4">
-              <h4 className="text-sm font-black text-slate-950 uppercase tracking-wider">
+              <h4 className="text-sm font-black text-white uppercase tracking-wider">
                 Seleccione el Tipo de Aplicación / Instalación:
               </h4>
 
@@ -140,17 +140,17 @@ export const StationConfigurator: React.FC<ConfiguratorProps> = ({ preselectedPr
                       onClick={() => setConfig({ ...config, stationType: item.id as any })}
                       className={`p-4 rounded-xl border transition-all cursor-pointer shadow-sm ${
                         isSelected
-                          ? 'bg-emerald-600 text-white border-emerald-700 shadow-md ring-2 ring-emerald-500/30'
-                          : 'bg-white/90 border-slate-300 text-slate-900 hover:bg-slate-100'
+                          ? 'bg-emerald-500 text-slate-950 border-emerald-400 shadow-md ring-2 ring-emerald-400/40 font-black'
+                          : 'bg-slate-900/80 border-white/20 text-slate-200 hover:bg-slate-800'
                       }`}
                     >
                       <div className="flex items-center gap-3">
-                        <div className={`p-2.5 rounded-lg ${isSelected ? 'bg-white text-emerald-800' : 'bg-slate-200 text-slate-800'}`}>
+                        <div className={`p-2.5 rounded-lg ${isSelected ? 'bg-slate-950 text-emerald-400' : 'bg-slate-800 text-slate-300'}`}>
                           <Icon className="w-5 h-5" />
                         </div>
                         <div>
-                          <h5 className={`text-sm font-black ${isSelected ? 'text-white' : 'text-slate-950'}`}>{item.title}</h5>
-                          <p className={`text-xs mt-0.5 leading-relaxed font-semibold ${isSelected ? 'text-emerald-100' : 'text-slate-800'}`}>{item.desc}</p>
+                          <h5 className={`text-sm font-black ${isSelected ? 'text-slate-950' : 'text-white'}`}>{item.title}</h5>
+                          <p className={`text-xs mt-0.5 leading-relaxed font-semibold ${isSelected ? 'text-slate-900' : 'text-slate-300'}`}>{item.desc}</p>
                         </div>
                       </div>
                     </div>
@@ -163,54 +163,54 @@ export const StationConfigurator: React.FC<ConfiguratorProps> = ({ preselectedPr
           {/* STEP 2: Tanks Configuration */}
           {step === 2 && (
             <div className="space-y-4">
-              <h4 className="text-sm font-black text-slate-950 uppercase tracking-wider">
+              <h4 className="text-sm font-black text-white uppercase tracking-wider">
                 Configuración de Tanques & Telemedición ATG:
               </h4>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-xs font-bold text-slate-950 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-200 mb-1.5">
                     Cantidad de Tanques Subterráneos / Aéreos:
                   </label>
                   <div className="flex items-center gap-3">
                     <button
                       onClick={() => setConfig({ ...config, tanksCount: Math.max(1, config.tanksCount - 1) })}
-                      className="w-10 h-10 bg-slate-900 hover:bg-slate-800 text-white font-black rounded-xl shadow-sm"
+                      className="w-10 h-10 bg-slate-800 hover:bg-slate-700 text-white font-black rounded-xl shadow-sm border border-white/20"
                     >
                       -
                     </button>
-                    <span className="text-2xl font-black text-emerald-900 font-mono w-12 text-center">
+                    <span className="text-2xl font-black text-emerald-300 font-mono w-12 text-center">
                       {config.tanksCount}
                     </span>
                     <button
                       onClick={() => setConfig({ ...config, tanksCount: Math.min(16, config.tanksCount + 1) })}
-                      className="w-10 h-10 bg-slate-900 hover:bg-slate-800 text-white font-black rounded-xl shadow-sm"
+                      className="w-10 h-10 bg-slate-800 hover:bg-slate-700 text-white font-black rounded-xl shadow-sm border border-white/20"
                     >
                       +
                     </button>
                   </div>
-                  <p className="text-[11px] text-slate-700 mt-2 font-medium">
+                  <p className="text-[11px] text-slate-300 mt-2 font-medium">
                     Cada tanque incluirá 1 Sonda Magnetostrictiva PUMP.TEC Probe de precisión ±0.1mm.
                   </p>
                 </div>
 
                 <div className="space-y-3">
-                  <label className="flex items-center gap-2 text-xs font-bold text-slate-950 cursor-pointer">
+                  <label className="flex items-center gap-2 text-xs font-bold text-slate-200 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={config.needsSecretariaEnergiaRes1102}
                       onChange={(e) => setConfig({ ...config, needsSecretariaEnergiaRes1102: e.target.checked })}
-                      className="rounded accent-emerald-600 w-4 h-4"
+                      className="rounded accent-emerald-500 w-4 h-4"
                     />
                     <span>Requiere Reporte Automático Res. 1102 / 404 para Secretaría de Energía</span>
                   </label>
 
-                  <label className="flex items-center gap-2 text-xs font-bold text-slate-950 cursor-pointer">
+                  <label className="flex items-center gap-2 text-xs font-bold text-slate-200 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={config.needsCloudSync}
                       onChange={(e) => setConfig({ ...config, needsCloudSync: e.target.checked })}
-                      className="rounded accent-emerald-600 w-4 h-4"
+                      className="rounded accent-emerald-500 w-4 h-4"
                     />
                     <span>Requiere Conexión Nube 24/7 PUMP.Cloud (Alertas WhatsApp / Email)</span>
                   </label>
@@ -222,35 +222,35 @@ export const StationConfigurator: React.FC<ConfiguratorProps> = ({ preselectedPr
           {/* STEP 3: Dispensers & Fleet RFID */}
           {step === 3 && (
             <div className="space-y-4">
-              <h4 className="text-sm font-black text-slate-950 uppercase tracking-wider">
+              <h4 className="text-sm font-black text-white uppercase tracking-wider">
                 Configuración de Surtidores & Lector RFID de Flotas:
               </h4>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-xs font-bold text-slate-950 mb-1">
+                  <label className="block text-xs font-bold text-slate-200 mb-1">
                     Marca de Surtidores Existente o Proyectada:
                   </label>
                   <select
                     value={config.dispenserBrand}
                     onChange={(e) => setConfig({ ...config, dispenserBrand: e.target.value })}
-                    className="w-full bg-white/90 border border-slate-300 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-950 focus:border-emerald-600 focus:outline-none shadow-sm"
+                    className="w-full bg-slate-950/90 border border-white/20 rounded-xl px-3 py-2.5 text-xs font-bold text-cyan-300 focus:border-emerald-400 focus:outline-none shadow-sm"
                   >
                     {dispenserBrandsList.map((brand, i) => (
-                      <option key={i} value={brand}>{brand}</option>
+                      <option key={i} value={brand} className="bg-slate-900 text-white">{brand}</option>
                     ))}
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-950 mb-1">
+                  <label className="block text-xs font-bold text-slate-200 mb-1">
                     Cantidad de Vehículos / Tags RFID Flota (Identifleet):
                   </label>
                   <input
                     type="number"
                     value={config.rfidVehiclesCount}
                     onChange={(e) => setConfig({ ...config, rfidVehiclesCount: Number(e.target.value) })}
-                    className="w-full bg-white/90 border border-slate-300 rounded-xl px-3 py-2.5 text-xs font-mono font-bold text-slate-950 focus:border-emerald-600 focus:outline-none shadow-sm"
+                    className="w-full bg-slate-950/90 border border-white/20 rounded-xl px-3 py-2.5 text-xs font-mono font-bold text-cyan-300 focus:border-emerald-400 focus:outline-none shadow-sm"
                   />
                 </div>
               </div>
@@ -262,28 +262,28 @@ export const StationConfigurator: React.FC<ConfiguratorProps> = ({ preselectedPr
             <div className="space-y-6">
 
               {/* Package Summary Box */}
-              <div className="bg-white/90 p-4 rounded-xl border border-slate-300 space-y-3 text-xs shadow-sm">
-                <h5 className="font-black text-emerald-950 uppercase tracking-wider flex items-center justify-between">
+              <div className="bg-slate-950/80 p-4 rounded-xl border border-white/15 space-y-3 text-xs shadow-sm">
+                <h5 className="font-black text-emerald-300 uppercase tracking-wider flex items-center justify-between">
                   <span>Listado de Hardware Recomendado (BOM):</span>
-                  <span className="font-mono text-slate-800">Presupuesto Estimado Generado</span>
+                  <span className="font-mono text-slate-300">Presupuesto Estimado Generado</span>
                 </h5>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center pt-2">
-                  <div className="bg-slate-100 p-2.5 rounded-lg border border-slate-300">
-                    <p className="text-slate-800 font-bold">Consola ATG</p>
-                    <p className="text-base font-black text-slate-950 font-mono">{estimatedPackage.consolesCount}x ATG-5000</p>
+                  <div className="bg-slate-900 p-2.5 rounded-lg border border-white/15">
+                    <p className="text-slate-300 font-bold">Consola ATG</p>
+                    <p className="text-base font-black text-white font-mono">{estimatedPackage.consolesCount}x ATG-5000</p>
                   </div>
-                  <div className="bg-slate-100 p-2.5 rounded-lg border border-slate-300">
-                    <p className="text-slate-800 font-bold">Sondas Tanque</p>
-                    <p className="text-base font-black text-emerald-900 font-mono">{estimatedPackage.probesCount}x PUMP.Probes</p>
+                  <div className="bg-slate-900 p-2.5 rounded-lg border border-white/15">
+                    <p className="text-slate-300 font-bold">Sondas Tanque</p>
+                    <p className="text-base font-black text-emerald-300 font-mono">{estimatedPackage.probesCount}x PUMP.Probes</p>
                   </div>
-                  <div className="bg-slate-100 p-2.5 rounded-lg border border-slate-300">
-                    <p className="text-slate-800 font-bold">Control Surtidores</p>
-                    <p className="text-base font-black text-cyan-900 font-mono">{estimatedPackage.controllersCount}x PUMP.TEC Box-X</p>
+                  <div className="bg-slate-900 p-2.5 rounded-lg border border-white/15">
+                    <p className="text-slate-300 font-bold">Control Surtidores</p>
+                    <p className="text-base font-black text-cyan-300 font-mono">{estimatedPackage.controllersCount}x PUMP.TEC Box-X</p>
                   </div>
-                  <div className="bg-slate-100 p-2.5 rounded-lg border border-slate-300">
-                    <p className="text-slate-800 font-bold">Tags RFID Flota</p>
-                    <p className="text-base font-black text-purple-900 font-mono">{estimatedPackage.rfidTagsCount}x Anillos</p>
+                  <div className="bg-slate-900 p-2.5 rounded-lg border border-white/15">
+                    <p className="text-slate-300 font-bold">Tags RFID Flota</p>
+                    <p className="text-base font-black text-purple-300 font-mono">{estimatedPackage.rfidTagsCount}x Anillos</p>
                   </div>
                 </div>
               </div>
@@ -291,50 +291,50 @@ export const StationConfigurator: React.FC<ConfiguratorProps> = ({ preselectedPr
               {/* Contact Inputs */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
-                  <label className="block text-slate-950 font-bold mb-1">Nombre y Apellido</label>
+                  <label className="block text-slate-200 font-bold mb-1">Nombre y Apellido</label>
                   <input
                     type="text"
                     required
                     value={contactInfo.name}
                     onChange={(e) => setContactInfo({ ...contactInfo, name: e.target.value })}
                     placeholder="Ej. Martin Rodríguez"
-                    className="w-full bg-white/90 border border-slate-300 rounded-xl px-3 py-2.5 text-slate-950 font-bold focus:border-emerald-600 focus:outline-none shadow-sm"
+                    className="w-full bg-slate-950/90 border border-white/20 rounded-xl px-3 py-2.5 text-white font-bold focus:border-emerald-400 focus:outline-none shadow-sm"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-950 font-bold mb-1">Empresa / Razón Social</label>
+                  <label className="block text-slate-200 font-bold mb-1">Empresa / Razón Social</label>
                   <input
                     type="text"
                     required
                     value={contactInfo.company}
                     onChange={(e) => setContactInfo({ ...contactInfo, company: e.target.value })}
                     placeholder="Ej. Estación Servipetro SRL"
-                    className="w-full bg-white/90 border border-slate-300 rounded-xl px-3 py-2.5 text-slate-950 font-bold focus:border-emerald-600 focus:outline-none shadow-sm"
+                    className="w-full bg-slate-950/90 border border-white/20 rounded-xl px-3 py-2.5 text-white font-bold focus:border-emerald-400 focus:outline-none shadow-sm"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-950 font-bold mb-1">Correo Electrónico</label>
+                  <label className="block text-slate-200 font-bold mb-1">Correo Electrónico</label>
                   <input
                     type="email"
                     required
                     value={contactInfo.email}
                     onChange={(e) => setContactInfo({ ...contactInfo, email: e.target.value })}
                     placeholder="ejemplo@empresa.com"
-                    className="w-full bg-white/90 border border-slate-300 rounded-xl px-3 py-2.5 text-slate-950 font-bold focus:border-emerald-600 focus:outline-none shadow-sm"
+                    className="w-full bg-slate-950/90 border border-white/20 rounded-xl px-3 py-2.5 text-white font-bold focus:border-emerald-400 focus:outline-none shadow-sm"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-950 font-bold mb-1">Teléfono / WhatsApp</label>
+                  <label className="block text-slate-200 font-bold mb-1">Teléfono / WhatsApp</label>
                   <input
                     type="tel"
                     required
                     value={contactInfo.phone}
                     onChange={(e) => setContactInfo({ ...contactInfo, phone: e.target.value })}
                     placeholder="+54 9 11 5000-0000"
-                    className="w-full bg-white/90 border border-slate-300 rounded-xl px-3 py-2.5 text-slate-950 font-bold focus:border-emerald-600 focus:outline-none shadow-sm"
+                    className="w-full bg-slate-950/90 border border-white/20 rounded-xl px-3 py-2.5 text-white font-bold focus:border-emerald-400 focus:outline-none shadow-sm"
                   />
                 </div>
               </div>
@@ -343,11 +343,11 @@ export const StationConfigurator: React.FC<ConfiguratorProps> = ({ preselectedPr
           )}
 
           {/* Wizard Buttons Footer */}
-          <div className="flex justify-between items-center pt-4 border-t border-slate-900/15">
+          <div className="flex justify-between items-center pt-4 border-t border-white/15">
             {step > 1 ? (
               <button
                 onClick={() => setStep(step - 1)}
-                className="px-4 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-950 font-bold rounded-xl text-xs cursor-pointer shadow-sm"
+                className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl text-xs cursor-pointer shadow-sm border border-white/20"
               >
                 Anterior
               </button>
@@ -356,7 +356,7 @@ export const StationConfigurator: React.FC<ConfiguratorProps> = ({ preselectedPr
             {step < 4 ? (
               <button
                 onClick={() => setStep(step + 1)}
-                className="px-6 py-2.5 aero-gloss-btn-emerald text-white font-black rounded-xl text-xs transition-all shadow-md flex items-center gap-1.5 cursor-pointer"
+                className="px-6 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-xl text-xs transition-all shadow-md flex items-center gap-1.5 cursor-pointer"
               >
                 <span>Siguiente Paso</span>
                 <ArrowRight className="w-4 h-4" />
@@ -365,7 +365,7 @@ export const StationConfigurator: React.FC<ConfiguratorProps> = ({ preselectedPr
               <div className="flex items-center gap-3">
                 <button
                   onClick={handleSendWhatsapp}
-                  className="px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-black rounded-xl text-xs shadow-lg flex items-center gap-2 cursor-pointer"
+                  className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-black rounded-xl text-xs shadow-lg flex items-center gap-2 cursor-pointer"
                 >
                   <Phone className="w-4 h-4" />
                   <span>Enviar por WhatsApp</span>
@@ -373,7 +373,7 @@ export const StationConfigurator: React.FC<ConfiguratorProps> = ({ preselectedPr
 
                 <button
                   onClick={() => setIsSubmitted(true)}
-                  className="px-5 py-2.5 aero-gloss-btn text-white font-black rounded-xl text-xs shadow-lg flex items-center gap-2 cursor-pointer"
+                  className="px-5 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black rounded-xl text-xs shadow-lg flex items-center gap-2 cursor-pointer"
                 >
                   <Send className="w-4 h-4" />
                   <span>Solicitar Propuesta Oficial</span>
@@ -385,12 +385,12 @@ export const StationConfigurator: React.FC<ConfiguratorProps> = ({ preselectedPr
         </div>
       ) : (
         /* Submission Success Message */
-        <div className="bg-white/90 p-8 rounded-xl border border-emerald-500 text-center space-y-4 shadow-sm">
-          <div className="w-12 h-12 bg-emerald-200 text-emerald-900 rounded-full flex items-center justify-center mx-auto border border-emerald-400">
+        <div className="bg-slate-950/90 p-8 rounded-xl border border-emerald-500 text-center space-y-4 shadow-sm">
+          <div className="w-12 h-12 bg-emerald-950 text-emerald-300 rounded-full flex items-center justify-center mx-auto border border-emerald-400">
             <CheckCircle2 className="w-6 h-6" />
           </div>
-          <h4 className="text-xl font-black text-slate-950">¡Solicitud de Cotización Recibida!</h4>
-          <p className="text-xs text-slate-800 max-w-md mx-auto leading-relaxed font-semibold">
+          <h4 className="text-xl font-black text-white">¡Solicitud de Cotización Recibida!</h4>
+          <p className="text-xs text-slate-200 max-w-md mx-auto leading-relaxed font-semibold">
             Gracias {contactInfo.name || 'por comunicarse'}. Un Ingeniero Especialista de PUMP.TEC revisará su requerimiento para {contactInfo.company || 'su empresa'} y le enviará la propuesta técnica y comercial dentro de las próximas 2 horas.
           </p>
           <button
@@ -398,7 +398,7 @@ export const StationConfigurator: React.FC<ConfiguratorProps> = ({ preselectedPr
               setIsSubmitted(false);
               setStep(1);
             }}
-            className="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl shadow-sm"
+            className="px-6 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold rounded-xl shadow-sm font-black"
           >
             Realizar Otra Cotización
           </button>

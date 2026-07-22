@@ -14,8 +14,8 @@ import { ComplianceSirSection } from './components/ComplianceSirSection';
 import { PetroAiCopilot } from './components/PetroAiCopilot';
 import { StationConfigurator } from './components/StationConfigurator';
 import { Footer } from './components/Footer';
+import { TechVideoBackground } from './components/TechVideoBackground';
 import { HardwareProduct } from './types';
-import { X } from 'lucide-react';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>('simulator');
@@ -29,37 +29,14 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-sky-600 via-sky-900 to-slate-950 text-slate-100 font-sans selection:bg-cyan-300 selection:text-slate-950 relative overflow-x-hidden">
+    <div className="min-h-screen text-slate-100 font-sans selection:bg-cyan-300 selection:text-slate-950 relative overflow-x-hidden">
       
-      {/* Windows Aero / Frutiger Aero Vivid Crystal Glass Wallpaper Background with Industrial High-Tech Image */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        {/* High-Resolution Enterprise Industrial Service Station Wallpaper Layer */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-25 scale-105 filter blur-[2px] transition-all duration-1000 mix-blend-overlay"
-          style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&q=80&w=2000')`
-          }}
-        ></div>
-
-        {/* Bright Aero Sunburst / Top Sky Flare */}
-        <div className="absolute top-[-20%] left-[20%] w-[1000px] h-[600px] rounded-full bg-gradient-to-b from-cyan-300/50 via-sky-400/30 to-transparent blur-[90px]"></div>
-
-        {/* Sky Cyan Glowing Orb */}
-        <div className="absolute top-[5%] left-[-10%] w-[850px] h-[850px] rounded-full bg-gradient-to-br from-cyan-400/40 via-teal-400/25 to-transparent blur-[120px] animate-pulse"></div>
-
-        {/* Emerald Crystal Wave */}
-        <div className="absolute top-[35%] right-[-10%] w-[900px] h-[900px] rounded-full bg-gradient-to-bl from-emerald-400/35 via-teal-500/25 to-transparent blur-[140px]"></div>
-
-        {/* Royal Aqua Aero Orb */}
-        <div className="absolute bottom-[-10%] left-[10%] w-[1000px] h-[1000px] rounded-full bg-gradient-to-tr from-blue-500/40 via-cyan-500/30 to-transparent blur-[160px]"></div>
-        
-        {/* Frutiger Aero Glossy Diagonal Light Beams */}
-        <div className="absolute top-[-10%] left-1/3 w-[600px] h-[1200px] bg-gradient-to-b from-white/30 via-cyan-200/20 to-transparent transform -rotate-45 blur-xl pointer-events-none"></div>
-        <div className="absolute top-[20%] right-1/3 w-[500px] h-[1000px] bg-gradient-to-b from-emerald-200/25 via-teal-300/15 to-transparent transform -rotate-35 blur-xl pointer-events-none"></div>
-
-        {/* Translucent Aero Glass Grid & Caustics Effect */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#e0f2fe33_1px,transparent_1px),linear-gradient(to_bottom,#e0f2fe33_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-75"></div>
-      </div>
+      {/* Permanent LoRaWAN Network & Microchips Background */}
+      <TechVideoBackground
+        selectedVideoIndex={0}
+        isVideoEnabled={true}
+        isPlaying={true}
+      />
 
       {/* Top Main Navigation Header */}
       <div className="relative z-20">

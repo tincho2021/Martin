@@ -15,28 +15,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <div className="relative overflow-hidden bg-transparent text-white border-b border-white/20">
       
-      {/* Motion Background Video Loop */}
-      <div className="absolute inset-0 pointer-events-none opacity-25 overflow-hidden">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-full object-cover scale-105 filter blur-[1px]"
-        >
-          <source src="https://assets.mixkit.co/videos/preview/mixkit-gas-station-pump-nozzle-40611-large.mp4" type="video/mp4" />
-          <source src="https://assets.mixkit.co/videos/preview/mixkit-industrial-refinery-at-night-42867-large.mp4" type="video/mp4" />
-        </video>
-        <div className="absolute inset-0 bg-gradient-to-t from-sky-950/90 via-slate-950/60 to-sky-900/40"></div>
-      </div>
-
-      {/* Background Decorative Grids */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-25 pointer-events-none"></div>
-
-      {/* Radiant Glow Effects */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-emerald-500/10 blur-[120px] rounded-full pointer-events-none"></div>
-      <div className="absolute top-1/3 right-10 w-[400px] h-[250px] bg-cyan-500/10 blur-[100px] rounded-full pointer-events-none"></div>
-
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-16 lg:pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
@@ -44,45 +22,45 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
 
             {/* Brand Title Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full aero-glass text-cyan-950 text-xs font-bold shadow-md border border-white/60">
-              <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span className="font-mono font-black text-slate-950 tracking-wider">PUMP.TEC</span>
-              <span className="text-slate-500">•</span>
-              <span className="text-slate-800 font-semibold">Unificando</span>
-              <span className="text-emerald-800 font-black">DESITEC</span>
-              <span className="text-slate-500">+</span>
-              <span className="text-cyan-800 font-black">PUMP CONTROL</span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 backdrop-blur-md text-white text-xs font-bold shadow-lg border border-cyan-400/40">
+              <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span className="font-mono font-black text-cyan-300 tracking-wider">PUMP.TEC</span>
+              <span className="text-slate-400">•</span>
+              <span className="text-slate-200 font-semibold">Unificando</span>
+              <span className="text-emerald-400 font-black">DESITEC</span>
+              <span className="text-slate-400">+</span>
+              <span className="text-cyan-400 font-black">PUMP CONTROL</span>
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight leading-tight drop-shadow-[0_2px_10px_rgba(255,255,255,0.8)]">
-              Tecnología <span className="text-cyan-800 font-mono">PUMP.TEC</span>: <br />
-              <span className="bg-gradient-to-r from-cyan-900 via-teal-900 to-emerald-950 bg-clip-text text-transparent">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+              Tecnología <span className="text-cyan-300 font-mono">PUMP.TEC</span>: <br />
+              <span className="bg-gradient-to-r from-cyan-300 via-teal-200 to-emerald-300 bg-clip-text text-transparent">
                 Telemedición ATG + Surtidores en Tiempo Real
               </span>
             </h1>
 
             {/* Subtitle */}
-            <p className="text-slate-900 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed font-semibold drop-shadow-sm">
-              La plataforma integral de hardware IoT y software Cloud con estética cristalina que elimina mermas, automatiza el control de flotas con RFID, detecta agua en tanques y certifica normativas ambientales sin error humano.
+            <p className="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium drop-shadow-[0_1px_6px_rgba(0,0,0,0.8)]">
+              La plataforma integral de hardware IoT y software Cloud con interfaz de alta precisión que elimina mermas, automatiza el control de flotas con RFID, detecta agua en tanques y certifica normativas ambientales sin error humano.
             </p>
 
             {/* Feature Pills */}
-            <div className="pt-2 flex flex-wrap justify-center lg:justify-start gap-3 text-xs font-bold text-slate-950">
-              <div className="flex items-center gap-1.5 aero-glass px-3 py-1.5 rounded-xl border border-white/70 shadow-sm">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+            <div className="pt-2 flex flex-wrap justify-center lg:justify-start gap-3 text-xs font-bold text-slate-100">
+              <div className="flex items-center gap-1.5 bg-slate-900/80 backdrop-blur-md px-3.5 py-2 rounded-xl border border-cyan-500/30 shadow-md">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                 <span>Precisión ATG ±0.1mm en Tanques</span>
               </div>
-              <div className="flex items-center gap-1.5 aero-glass px-3 py-1.5 rounded-xl border border-white/70 shadow-sm">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+              <div className="flex items-center gap-1.5 bg-slate-900/80 backdrop-blur-md px-3.5 py-2 rounded-xl border border-cyan-500/30 shadow-md">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                 <span>Controlador Multimarca (Gilbarco, Wayne, Tokheim)</span>
               </div>
-              <div className="flex items-center gap-1.5 aero-glass px-3 py-1.5 rounded-xl border border-white/70 shadow-sm">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+              <div className="flex items-center gap-1.5 bg-slate-900/80 backdrop-blur-md px-3.5 py-2 rounded-xl border border-cyan-500/30 shadow-md">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                 <span>Identifleet RFID de Pico Anti-Fraude</span>
               </div>
-              <div className="flex items-center gap-1.5 aero-glass px-3 py-1.5 rounded-xl border border-white/70 shadow-sm">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+              <div className="flex items-center gap-1.5 bg-slate-900/80 backdrop-blur-md px-3.5 py-2 rounded-xl border border-cyan-500/30 shadow-md">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                 <span>Res. 1102 / 404 Sec. de Energía</span>
               </div>
             </div>
@@ -91,7 +69,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
               <button
                 onClick={onStartDemo}
-                className="w-full sm:w-auto flex items-center justify-center gap-2.5 aero-gloss-btn text-slate-950 font-black px-6 py-3.5 rounded-xl text-sm transition-all shadow-xl hover:brightness-110 cursor-pointer"
+                className="w-full sm:w-auto flex items-center justify-center gap-2.5 bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-black px-6 py-3.5 rounded-xl text-sm transition-all shadow-xl hover:shadow-cyan-500/30 cursor-pointer"
               >
                 <Radio className="w-4 h-4 text-slate-950 animate-pulse" />
                 <span>Probar Estación Simulada en Vivo</span>
@@ -100,7 +78,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
               <button
                 onClick={onOpenConfigurator}
-                className="w-full sm:w-auto flex items-center justify-center gap-2 bg-slate-900/60 hover:bg-slate-800/80 backdrop-blur-md text-slate-100 font-semibold px-6 py-3.5 rounded-xl text-sm border border-white/20 transition-all cursor-pointer shadow-md"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 bg-slate-900/80 hover:bg-slate-800 text-slate-100 font-bold px-6 py-3.5 rounded-xl text-sm border border-cyan-400/30 transition-all cursor-pointer shadow-md backdrop-blur-md"
               >
                 <Cpu className="w-4 h-4 text-cyan-300" />
                 <span>Diseñar mi Estación / Cotizar</span>
@@ -108,7 +86,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
               <button
                 onClick={onOpenAiCopilot}
-                className="w-full sm:w-auto flex items-center justify-center gap-2 bg-purple-950/40 hover:bg-purple-900/60 backdrop-blur-md text-purple-200 font-semibold px-4 py-3.5 rounded-xl text-sm border border-purple-400/40 transition-all cursor-pointer shadow-md"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 bg-purple-950/70 hover:bg-purple-900/80 backdrop-blur-md text-purple-200 font-bold px-4 py-3.5 rounded-xl text-sm border border-purple-400/50 transition-all cursor-pointer shadow-md"
               >
                 <Zap className="w-4 h-4 text-purple-300" />
                 <span>Auditoría IA</span>
@@ -116,21 +94,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
 
             {/* Live Metrics Strip */}
-            <div className="pt-6 grid grid-cols-3 gap-4 border-t border-slate-900/20 text-left">
+            <div className="pt-6 grid grid-cols-3 gap-4 border-t border-white/15 text-left bg-slate-950/60 p-4 rounded-2xl border backdrop-blur-md">
               <div>
-                <p className="text-xs text-slate-800 font-bold uppercase tracking-wider">Estaciones Activas</p>
-                <p className="text-2xl font-black text-slate-950 font-mono">1,482+</p>
-                <p className="text-[10px] text-emerald-800 font-bold">PUMP.TEC LATAM</p>
+                <p className="text-xs text-slate-300 font-bold uppercase tracking-wider">Estaciones Activas</p>
+                <p className="text-2xl font-black text-white font-mono drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">1,482+</p>
+                <p className="text-[10px] text-emerald-400 font-bold">PUMP.TEC LATAM</p>
               </div>
               <div>
-                <p className="text-xs text-slate-800 font-bold uppercase tracking-wider">Litros Monitoreados</p>
-                <p className="text-2xl font-black text-emerald-900 font-mono">420M L/mes</p>
-                <p className="text-[10px] text-slate-800 font-medium">Sin variaciones mermas</p>
+                <p className="text-xs text-slate-300 font-bold uppercase tracking-wider">Litros Monitoreados</p>
+                <p className="text-2xl font-black text-emerald-300 font-mono drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">420M L/mes</p>
+                <p className="text-[10px] text-slate-300 font-medium">Sin mermas ni fugas</p>
               </div>
               <div>
-                <p className="text-xs text-slate-800 font-bold uppercase tracking-wider">Recupero de Inversión</p>
-                <p className="text-2xl font-black text-cyan-900 font-mono">&lt; 3 Meses</p>
-                <p className="text-[10px] text-slate-800 font-medium">Por eliminación de fugas</p>
+                <p className="text-xs text-slate-300 font-bold uppercase tracking-wider">Recupero Inversión</p>
+                <p className="text-2xl font-black text-cyan-300 font-mono drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">&lt; 3 Meses</p>
+                <p className="text-[10px] text-slate-300 font-medium">Retorno comprobado</p>
               </div>
             </div>
 
