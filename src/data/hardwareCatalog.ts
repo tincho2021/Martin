@@ -34,7 +34,7 @@ export const HARDWARE_PRODUCTS: HardwareProduct[] = [
     name: 'Sonda Magnetostrictiva PUMP.TEC Probe Pro',
     tagline: 'Sensor Intrínsecamente Seguro de Nivel, Agua y Densidad',
     description: 'Sonda de acero inoxidable 316L con certificación Atex / Ex a prueba de explosión. Diseñada para operar ininterrumpidamente sumergida en hidrocarburos (Combustibles líquidos, Biodiesel, Etanol y Urea/ARLA32).',
-    imageUrl: 'https://images.unsplash.com/photo-1581092335397-9583fe92d232?q=80&w=1000&auto=format&fit=crop',
+    imageUrl: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1000&auto=format&fit=crop',
     features: [
       'Flotador doble para separación exacta entre fase de combustible y agua de fondo',
       'Sensores RTD distribuidos para cálculo exacto de volumen corregido a 15°C',

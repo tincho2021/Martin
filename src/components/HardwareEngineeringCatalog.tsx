@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { HARDWARE_PRODUCTS } from '../data/hardwareCatalog';
 import { HardwareProduct } from '../types';
 import { Cpu, CheckCircle2, ShieldCheck, Zap, ArrowRight, X, ExternalLink, Layers, Radio, Truck } from 'lucide-react';
+import { Floating3DCube, Floating3DOctahedron, Floating3DHexPrism } from './Geometric3DAccents';
 
 interface CatalogProps {
   onSelectProductForQuote: (product: HardwareProduct) => void;
@@ -10,6 +11,11 @@ interface CatalogProps {
 export const HardwareEngineeringCatalog: React.FC<CatalogProps> = ({ onSelectProductForQuote }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [activeModalProduct, setActiveModalProduct] = useState<HardwareProduct | null>(null);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+
+  const handleImageError = (productId: string) => {
+    setFailedImages(prev => ({ ...prev, [productId]: true }));
+  };
 
   const filteredProducts = HARDWARE_PRODUCTS.filter(p => {
     if (selectedCategory === 'all') return true;
@@ -69,18 +75,38 @@ export const HardwareEngineeringCatalog: React.FC<CatalogProps> = ({ onSelectPro
         {filteredProducts.map((product) => (
           <div
             key={product.id}
-            className="group aero-glass rounded-2xl border border-white/20 hover:border-cyan-500/80 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-xl hover:shadow-[0_12px_40px_rgba(6,182,212,0.3)]"
+            className="group relative aero-glass rounded-2xl border border-white/20 hover:border-cyan-400/80 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-xl hover:shadow-[0_12px_45px_rgba(6,182,212,0.35)] aero-3d-bevel"
           >
+            {/* 3D Geometric Corner Bracket Accents */}
+            <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-cyan-400 z-20 pointer-events-none"></div>
+            <div className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-emerald-400 z-20 pointer-events-none"></div>
+            <div className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-purple-400 z-20 pointer-events-none"></div>
+            <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-cyan-400 z-20 pointer-events-none"></div>
+
             <div>
               {/* Product Image Header with Glossy Lens Reflection & Fuel Equipment Telemetry Overlay */}
               <div className="relative h-56 w-full bg-slate-950 overflow-hidden border-b border-white/20">
-                <img
-                  src={product.imageUrl}
-                  alt={product.name}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-85 group-hover:opacity-100"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
+                {!failedImages[product.id] ? (
+                  <img
+                    src={product.imageUrl}
+                    alt={product.name}
+                    onError={() => handleImageError(product.id)}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-85 group-hover:opacity-100"
+                  />
+                ) : (
+                  <div className="w-full h-full bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 flex flex-col items-center justify-center p-4 relative overflow-hidden">
+                    {/* Tech Schematic Visual Fallback */}
+                    <div className="absolute inset-0 bg-[radial-gradient(#06b6d4_1px,transparent_1px)] [background-size:16px_16px] opacity-20"></div>
+                    <div className="w-20 h-20 rounded-2xl bg-slate-900/90 border border-cyan-500/50 flex items-center justify-center shadow-[0_0_20px_rgba(6,182,212,0.3)] z-10">
+                      <Layers className="w-10 h-10 text-cyan-400 animate-pulse" />
+                    </div>
+                    <span className="text-[10px] font-mono font-bold text-cyan-300 mt-2 z-10 bg-slate-950/80 px-2 py-0.5 rounded border border-cyan-500/30">
+                      HARDWARE PUMP.TEC PRO
+                    </span>
+                  </div>
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent pointer-events-none"></div>
                 <div className="absolute inset-0 aero-gloss opacity-20 pointer-events-none"></div>
 
                 {/* Technical Product Badge Overlay */}

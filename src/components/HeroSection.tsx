@@ -1,5 +1,6 @@
 import React from 'react';
 import { ShieldCheck, Activity, Cpu, ArrowRight, Zap, CheckCircle2, Lock, Radio, Video, Play, Eye } from 'lucide-react';
+import { Floating3DCube, Floating3DOctahedron, Floating3DHexPrism, Geometric3DCard } from './Geometric3DAccents';
 
 interface HeroSectionProps {
   onStartDemo: () => void;
@@ -21,15 +22,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {/* Left Column: Value Proposition & Messaging */}
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
 
-            {/* Brand Title Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 backdrop-blur-md text-white text-xs font-bold shadow-lg border border-cyan-400/40">
-              <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span className="font-mono font-black text-cyan-300 tracking-wider">PUMP.TEC</span>
-              <span className="text-slate-400">•</span>
-              <span className="text-slate-200 font-semibold">Unificando</span>
-              <span className="text-emerald-400 font-black">DESITEC</span>
-              <span className="text-slate-400">+</span>
-              <span className="text-cyan-400 font-black">PUMP CONTROL</span>
+            {/* Brand Title Badge with 3D Geometric Accents */}
+            <div className="relative inline-block">
+              <div className="absolute -top-3 -right-6 pointer-events-none hidden sm:block">
+                <Floating3DCube size={36} color="#38bdf8" />
+              </div>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 backdrop-blur-md text-white text-xs font-bold shadow-lg border border-cyan-400/40">
+                <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span className="font-mono font-black text-cyan-300 tracking-wider">PUMP.TEC</span>
+                <span className="text-slate-400">•</span>
+                <span className="text-slate-200 font-semibold">Unificando</span>
+                <span className="text-emerald-400 font-black">DESITEC</span>
+                <span className="text-slate-400">+</span>
+                <span className="text-cyan-400 font-black">PUMP CONTROL</span>
+              </div>
             </div>
 
             {/* Main Headline */}
@@ -93,23 +99,34 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </button>
             </div>
 
-            {/* Live Metrics Strip */}
-            <div className="pt-6 grid grid-cols-3 gap-4 border-t border-white/15 text-left bg-slate-950/60 p-4 rounded-2xl border backdrop-blur-md">
-              <div>
-                <p className="text-xs text-slate-300 font-bold uppercase tracking-wider">Estaciones Activas</p>
-                <p className="text-2xl font-black text-white font-mono drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">1,482+</p>
-                <p className="text-[10px] text-emerald-400 font-bold">PUMP.TEC LATAM</p>
+            {/* Live Metrics Strip with 3D Bevel Card Contour */}
+            <div className="relative pt-2">
+              <div className="absolute -top-6 -right-4 pointer-events-none hidden sm:block">
+                <Floating3DOctahedron size={44} color="#34d399" />
               </div>
-              <div>
-                <p className="text-xs text-slate-300 font-bold uppercase tracking-wider">Litros Monitoreados</p>
-                <p className="text-2xl font-black text-emerald-300 font-mono drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">420M L/mes</p>
-                <p className="text-[10px] text-slate-300 font-medium">Sin mermas ni fugas</p>
+              <div className="absolute -bottom-4 -left-6 pointer-events-none hidden sm:block">
+                <Floating3DHexPrism size={48} />
               </div>
-              <div>
-                <p className="text-xs text-slate-300 font-bold uppercase tracking-wider">Recupero Inversión</p>
-                <p className="text-2xl font-black text-cyan-300 font-mono drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">&lt; 3 Meses</p>
-                <p className="text-[10px] text-slate-300 font-medium">Retorno comprobado</p>
-              </div>
+
+              <Geometric3DCard glowColor="cyan" className="text-left">
+                <div className="grid grid-cols-3 gap-4">
+                  <div>
+                    <p className="text-xs text-slate-300 font-bold uppercase tracking-wider">Estaciones Activas</p>
+                    <p className="text-2xl font-black text-white font-mono drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">1,482+</p>
+                    <p className="text-[10px] text-emerald-400 font-bold">PUMP.TEC LATAM</p>
+                  </div>
+                  <div>
+                    <p className="text-xs text-slate-300 font-bold uppercase tracking-wider">Litros Monitoreados</p>
+                    <p className="text-2xl font-black text-emerald-300 font-mono drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">420M L/mes</p>
+                    <p className="text-[10px] text-slate-300 font-medium">Sin mermas ni fugas</p>
+                  </div>
+                  <div>
+                    <p className="text-xs text-slate-300 font-bold uppercase tracking-wider">Recupero Inversión</p>
+                    <p className="text-2xl font-black text-cyan-300 font-mono drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">&lt; 3 Meses</p>
+                    <p className="text-[10px] text-slate-300 font-medium">Retorno comprobado</p>
+                  </div>
+                </div>
+              </Geometric3DCard>
             </div>
 
           </div>

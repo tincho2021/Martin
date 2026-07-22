@@ -114,16 +114,25 @@ export const TechVideoBackground: React.FC<TechVideoBackgroundProps> = ({
 
       ctx.clearRect(0, 0, width, height);
 
-      // Deep Tech Canvas Background Gradient
+      // Deep Tech Canvas Background Gradient with Brightened High-Contrast Tones
       const bgGrad = ctx.createLinearGradient(0, 0, width, height);
-      bgGrad.addColorStop(0, '#030712'); // Slate 950
-      bgGrad.addColorStop(0.5, '#0f172a'); // Slate 900
-      bgGrad.addColorStop(1, '#0284c7'); // Sky 600 tint
+      bgGrad.addColorStop(0, '#0b1329');   // Richer Navy Slate
+      bgGrad.addColorStop(0.4, '#0f172a'); // Slate 900
+      bgGrad.addColorStop(0.8, '#1e293b'); // Lighter Slate 800
+      bgGrad.addColorStop(1, '#0284c7');   // Vivid Sky Blue Tint
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, width, height);
 
-      // Draw Microchip Grid Traces
-      ctx.strokeStyle = 'rgba(6, 182, 212, 0.08)'; // Cyan trace
+      // Radial Tech Center Glow for enhanced depth & contrast
+      const glowGrad = ctx.createRadialGradient(width / 2, height / 2, 50, width / 2, height / 2, Math.max(width, height) * 0.7);
+      glowGrad.addColorStop(0, 'rgba(14, 165, 233, 0.15)'); // Cyan Glow
+      glowGrad.addColorStop(0.6, 'rgba(16, 185, 129, 0.08)'); // Emerald Accent
+      glowGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = glowGrad;
+      ctx.fillRect(0, 0, width, height);
+
+      // Draw Microchip Grid Traces with clearer, brighter contrast
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.14)'; // Brighter Cyan trace
       ctx.lineWidth = 1;
       for (let c = 0; c < gridCols; c++) {
         for (let r = 0; r < gridRows; r++) {
@@ -131,10 +140,10 @@ export const TechVideoBackground: React.FC<TechVideoBackgroundProps> = ({
           const y = r * 120;
           ctx.strokeRect(x, y, 120, 120);
 
-          // Microchip IC Pads at intersections
+          // Microchip IC Pads at intersections with vibrant emerald glow
           if ((c + r) % 3 === 0) {
-            ctx.fillStyle = 'rgba(16, 185, 129, 0.2)';
-            ctx.fillRect(x - 4, y - 4, 8, 8);
+            ctx.fillStyle = 'rgba(52, 211, 153, 0.4)';
+            ctx.fillRect(x - 3, y - 3, 6, 6);
           }
         }
       }
@@ -147,8 +156,8 @@ export const TechVideoBackground: React.FC<TechVideoBackgroundProps> = ({
           const dist = Math.sqrt(dx * dx + dy * dy);
 
           if (dist < 180) {
-            const alpha = (1 - dist / 180) * 0.35;
-            ctx.strokeStyle = `rgba(14, 165, 233, ${alpha})`;
+            const alpha = (1 - dist / 180) * 0.5;
+            ctx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
             ctx.lineWidth = 1.5;
             ctx.beginPath();
             ctx.moveTo(nodes[i].x, nodes[i].y);
@@ -161,15 +170,15 @@ export const TechVideoBackground: React.FC<TechVideoBackgroundProps> = ({
             const px = nodes[i].x + (nodes[j].x - nodes[i].x) * ratio;
             const py = nodes[i].y + (nodes[j].y - nodes[i].y) * ratio;
 
-            ctx.fillStyle = '#06b6d4';
+            ctx.fillStyle = '#38bdf8';
             ctx.beginPath();
-            ctx.arc(px, py, 2, 0, Math.PI * 2);
+            ctx.arc(px, py, 2.5, 0, Math.PI * 2);
             ctx.fill();
           }
         }
       }
 
-      // Update & Draw LoRa Nodes
+      // Update & Draw LoRa Nodes with high-contrast glowing cores
       nodes.forEach((node) => {
         node.x += node.vx;
         node.y += node.vy;
@@ -178,20 +187,20 @@ export const TechVideoBackground: React.FC<TechVideoBackgroundProps> = ({
         if (node.y < 0 || node.y > height) node.vy *= -1;
 
         node.pulse += node.pulseSpeed;
-        const pulseRadius = node.radius + Math.sin(node.pulse) * 10;
-        const pulseAlpha = (Math.sin(node.pulse) + 1) / 2 * 0.3;
+        const pulseRadius = node.radius + Math.sin(node.pulse) * 12;
+        const pulseAlpha = (Math.sin(node.pulse) + 1) / 2 * 0.45;
 
         // Signal Wave Ring
-        ctx.strokeStyle = `rgba(16, 185, 129, ${pulseAlpha})`;
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = `rgba(52, 211, 153, ${pulseAlpha})`;
+        ctx.lineWidth = 1.2;
         ctx.beginPath();
         ctx.arc(node.x, node.y, Math.max(0, pulseRadius), 0, Math.PI * 2);
         ctx.stroke();
 
         // Node Center Core
-        ctx.fillStyle = '#10b981';
+        ctx.fillStyle = '#34d399';
         ctx.beginPath();
-        ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+        ctx.arc(node.x, node.y, node.radius + 1, 0, Math.PI * 2);
         ctx.fill();
       });
 

@@ -26,6 +26,7 @@ import {
   Thermometer
 } from 'lucide-react';
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
+import { Floating3DCube, Floating3DOctahedron } from './Geometric3DAccents';
 
 export const LiveStationSimulator: React.FC = () => {
   const [activeSubTab, setActiveSubTab] = useState<'tanks' | 'hoses' | 'mobile' | 'logs'>('tanks');
@@ -205,27 +206,27 @@ export const LiveStationSimulator: React.FC = () => {
     <div id="simulator" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
 
       {/* Simulator Header & Tabs */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-900/20 pb-5">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/15 pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-3 h-3 rounded-full bg-emerald-500 animate-ping"></span>
-            <h2 className="text-2xl font-black text-slate-950 tracking-tight">
+            <span className="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></span>
+            <h2 className="text-2xl font-black text-white tracking-tight">
               Estación de Servicio Simulada en Tiempo Real
             </h2>
           </div>
-          <p className="text-slate-800 font-semibold text-sm mt-1">
+          <p className="text-slate-200 font-semibold text-sm mt-1">
             Pruebe el funcionamiento combinado de Telemedición de Tanques (ATG) y Control de Surtidores (Pump Control)
           </p>
         </div>
 
         {/* Subtab Navigation */}
-        <div className="flex aero-glass p-1.5 rounded-xl border border-white/60 text-xs font-bold text-slate-900 shadow-sm">
+        <div className="flex aero-glass p-1.5 rounded-xl border border-white/20 text-xs font-bold text-slate-200 shadow-sm backdrop-blur-md">
           <button
             onClick={() => setActiveSubTab('tanks')}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-lg transition-all ${
+            className={`flex items-center gap-2 px-3.5 py-2 rounded-lg transition-all cursor-pointer ${
               activeSubTab === 'tanks'
-                ? 'aero-gloss-btn text-slate-950 font-black shadow-md'
-                : 'hover:text-black hover:bg-white/80'
+                ? 'bg-emerald-500 text-slate-950 font-black shadow-md'
+                : 'hover:text-white hover:bg-slate-800/80'
             }`}
           >
             <Layers className="w-4 h-4" />
@@ -234,10 +235,10 @@ export const LiveStationSimulator: React.FC = () => {
 
           <button
             onClick={() => setActiveSubTab('hoses')}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-lg transition-all ${
+            className={`flex items-center gap-2 px-3.5 py-2 rounded-lg transition-all cursor-pointer ${
               activeSubTab === 'hoses'
-                ? 'aero-gloss-btn-cyan text-slate-950 font-black shadow-md'
-                : 'hover:text-black hover:bg-white/80'
+                ? 'bg-cyan-500 text-slate-950 font-black shadow-md'
+                : 'hover:text-white hover:bg-slate-800/80'
             }`}
           >
             <Gauge className="w-4 h-4" />
@@ -246,10 +247,10 @@ export const LiveStationSimulator: React.FC = () => {
 
           <button
             onClick={() => setActiveSubTab('mobile')}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-lg transition-all ${
+            className={`flex items-center gap-2 px-3.5 py-2 rounded-lg transition-all cursor-pointer ${
               activeSubTab === 'mobile'
-                ? 'bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 font-black shadow-md'
-                : 'hover:text-black hover:bg-white/80'
+                ? 'bg-amber-400 text-slate-950 font-black shadow-md'
+                : 'hover:text-white hover:bg-slate-800/80'
             }`}
           >
             <Truck className="w-4 h-4" />
@@ -258,10 +259,10 @@ export const LiveStationSimulator: React.FC = () => {
 
           <button
             onClick={() => setActiveSubTab('logs')}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-lg transition-all ${
+            className={`flex items-center gap-2 px-3.5 py-2 rounded-lg transition-all cursor-pointer ${
               activeSubTab === 'logs'
-                ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-black shadow-md'
-                : 'hover:text-black hover:bg-white/80'
+                ? 'bg-purple-600 text-white font-black shadow-md'
+                : 'hover:text-white hover:bg-slate-800/80'
             }`}
           >
             <Terminal className="w-4 h-4" />
@@ -276,9 +277,9 @@ export const LiveStationSimulator: React.FC = () => {
 
           {/* Left Column: Tank Selector Grid */}
           <div className="lg:col-span-5 space-y-4">
-            <h3 className="text-xs font-black text-slate-950 uppercase tracking-widest flex items-center justify-between">
+            <h3 className="text-xs font-black text-white uppercase tracking-widest flex items-center justify-between">
               <span>Monitoreo de Tanques Subterráneos</span>
-              <span className="text-emerald-800 font-mono">Consola ATG-5000</span>
+              <span className="text-emerald-300 font-mono">Consola ATG-5000</span>
             </h3>
 
             <div className="space-y-3">
@@ -341,8 +342,19 @@ export const LiveStationSimulator: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Detailed ATG Probe Inspector & Telemetry Controls */}
-          <div className="lg:col-span-7 aero-glass-card rounded-2xl border border-white/20 p-6 space-y-6 shadow-2xl backdrop-blur-xl">
+          {/* Right Column: Detailed ATG Probe Inspector & Telemetry Controls with 3D Bevel & Chamfered Corners */}
+          <div className="lg:col-span-7 relative aero-glass-card rounded-2xl border border-white/20 p-6 space-y-6 shadow-2xl backdrop-blur-xl aero-3d-bevel">
+
+            {/* 3D Chamfer Corner Brackets */}
+            <div className="absolute top-0 left-0 w-3.5 h-3.5 border-t-2 border-l-2 border-cyan-400 z-20 pointer-events-none"></div>
+            <div className="absolute top-0 right-0 w-3.5 h-3.5 border-t-2 border-r-2 border-emerald-400 z-20 pointer-events-none"></div>
+            <div className="absolute bottom-0 left-0 w-3.5 h-3.5 border-b-2 border-l-2 border-purple-400 z-20 pointer-events-none"></div>
+            <div className="absolute bottom-0 right-0 w-3.5 h-3.5 border-b-2 border-r-2 border-cyan-400 z-20 pointer-events-none"></div>
+
+            {/* Floating 3D Cube Graphic Accent */}
+            <div className="absolute top-3 right-3 pointer-events-none opacity-60 hidden sm:block">
+              <Floating3DCube size={36} color="#38bdf8" />
+            </div>
 
             {/* Header of Selected Tank */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/15">

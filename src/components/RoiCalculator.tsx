@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { RoiInputs } from '../types';
 import { Calculator, DollarSign, TrendingUp, ShieldAlert, ArrowRight, Zap, CheckCircle2 } from 'lucide-react';
+import { Floating3DOctahedron, Floating3DCube } from './Geometric3DAccents';
 
 export const RoiCalculator: React.FC = () => {
   const [inputs, setInputs] = useState<RoiInputs>({
@@ -146,8 +147,19 @@ export const RoiCalculator: React.FC = () => {
           </div>
         </div>
 
-        {/* Financial Results Display Column */}
-        <div className="lg:col-span-6 aero-glass-emerald rounded-2xl border border-emerald-500/40 p-6 space-y-6 shadow-xl relative overflow-hidden flex flex-col justify-between backdrop-blur-xl">
+        {/* Financial Results Display Column with 3D Geometric Chamfered Accents */}
+        <div className="lg:col-span-6 aero-glass-emerald rounded-2xl border border-emerald-500/40 p-6 space-y-6 shadow-xl relative overflow-hidden flex flex-col justify-between backdrop-blur-xl aero-3d-bevel">
+
+          {/* 3D Geometric Corner Bracket Accents */}
+          <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-emerald-400 z-20 pointer-events-none"></div>
+          <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-cyan-400 z-20 pointer-events-none"></div>
+          <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-purple-400 z-20 pointer-events-none"></div>
+          <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-emerald-400 z-20 pointer-events-none"></div>
+
+          {/* Floating 3D Octahedron Decorative Accent */}
+          <div className="absolute top-4 right-4 pointer-events-none opacity-80">
+            <Floating3DOctahedron size={40} color="#34d399" />
+          </div>
 
           {/* Background Gradient */}
           <div className="absolute -top-10 -right-10 w-40 h-40 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
