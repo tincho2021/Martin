@@ -1,0 +1,6 @@
+{
+  "name": "PUMP.TEC - Telemedición y Control de Combustible",
+  "description": "Plataforma líder de telemedición de tanques (ATG), control inteligente de surtidores, telemetría IoT y auditoría de combustible para estaciones de servicio, agro, flotas e industria.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
